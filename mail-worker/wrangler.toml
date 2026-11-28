@@ -6,14 +6,14 @@ keep_vars = true
 [observability]
 enabled = true
 
-#[[d1_databases]]
-#binding = "db"			# D1 binding name; do not change
-#database_name = ""		# D1 database name
-#database_id = ""		# D1 database id
+[[d1_databases]]
+binding = "db"			# D1 binding name; do not change
+database_name = "cloud-mail"		# D1 database name
+database_id = "3f3035aa-b722-45db-b740-031f2f4a8245"		# D1 database id
 
-#[[kv_namespaces]]
-#binding = "kv"			# KV binding name; do not change
-#id = ""					# KV namespace id
+[[kv_namespaces]]
+binding = "kv"			# KV binding name; do not change
+id = "2e04a97743384099943190e451bbe5e1"					# KV namespace id
 
 #[[r2_buckets]]
 #binding = "r2"			# R2 binding name; do not change
@@ -35,7 +35,7 @@ not_found_handling = "single-page-application"
 run_worker_first = true
 
 [triggers]
-crons = ["0 * * * *"]	# Hourly cron; resetDaySendCount only runs at UTC 0
+crons = ["*/30 * * * *", "0 16 * * *"]	# Production triggers carried over from dashboard: */30 refreshes analytics cache; 16:00 UTC daily batch (resetDaySendCount gates itself to UTC 0 inside)
 
 [[durable_objects.bindings]]
 name = "ws"
